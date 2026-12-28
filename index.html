@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Ziad Ennachat</title>
+    <meta name="claude:search"
+        content="A one-screen landing page for the portfolio of a frontend developer. Spinning orbit rings and a button that copies S4LM4 and opens the link.">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Manrope:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #eef0f7;
+            --ink: #14123a;
+            --accent: #4b36e8;
+            --on: #fff;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0d0b26;
+                --ink: #eceaff;
+                --accent: #9d8cff;
+                --on: #0d0b26;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0d0b26;
+            --ink: #eceaff;
+            --accent: #9d8cff;
+            --on: #0d0b26;
+            color-scheme: dark
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Manrope, system-ui, sans-serif;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            text-align: center
+        }
+
+        .ring {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            width: min(130vw, 720px);
+            aspect-ratio: 1;
+            margin: calc(min(130vw, 720px)/-2) 0 0 calc(min(130vw, 720px)/-2);
+            border: 1.5px solid var(--accent);
+            border-radius: 47% 53% 50% 50%;
+            opacity: .25;
+            animation: spin 24s linear infinite;
+            pointer-events: none
+        }
+
+        .ring+.ring {
+            animation-duration: 17s;
+            animation-direction: reverse;
+            border-radius: 53% 47% 45% 55%
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .ring {
+                animation: none
+            }
+        }
+
+        main {
+            position: relative;
+            padding: 24px
+        }
+
+        h1 {
+            font: 800 clamp(2.4rem, 12vw, 5rem)/1 Unbounded, system-ui, sans-serif;
+            margin: 0 0 16px
+        }
+
+        p {
+            margin: 0 auto 36px;
+            max-width: 32ch;
+            line-height: 1.6
+        }
+
+        a,
+        button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--on);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            padding: 16px 56px;
+            border: 0;
+            border-radius: 999px;
+            cursor: pointer
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--ink);
+            outline-offset: 4px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <main>
+        <p>Websites and tools by Ziad Ennachat, frontend developer in Morocco.</p>
+        <button type="button" id="copyBtn">Copy S4LM4 &amp; Continue</button>
+    </main>
+    <script>
+        document.getElementById('copyBtn').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText('S4LM4');
+            } catch (e) {
+                // Fallback if clipboard API is unavailable
+            }
+            window.location.href = 'https://tinyurl.com/wy3um6dc';
+        });
+    </script>
+</body>
+
+</html>
